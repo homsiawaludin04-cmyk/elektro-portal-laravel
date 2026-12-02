@@ -197,11 +197,23 @@
                         success: function (response) {
                             $("#" + typingId).remove();
 
+                            let intentVal =
+                                response && response.intent
+                                    ? response.intent
+                                    : "-";
+                            let confVal =
+                                response && response.confidence !== undefined
+                                    ? (
+                                          Number(response.confidence) * 100
+                                      ).toFixed(1) + "%"
+                                    : "-";
                             let replyText =
                                 response && response.reply
                                     ? response.reply
                                     : "Tidak ada respons dari server.";
-                            let formattedReply = marked.parse(replyText);
+
+                            let combinedReply = `(intent: ${intentVal}, confidence: ${confVal}, ${replyText})`;
+                            let formattedReply = marked.parse(combinedReply);
 
                             // 3. Tampilkan Chat Bubble Bot dengan Render Markdown (Kiri + Avatar)
                             $("#chatWindow").append(
