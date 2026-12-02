@@ -1,7 +1,5 @@
 {
     "version": 2,
-    "rewrites": [
-        { "source": "/api/chatbot", "destination": "/api/chatbot.js" },
-        { "source": "/(.*)", "destination": "/public/$1" }
-    ]
+    "buildCommand": "",
+    "rewrites": [{ "source": "/api/chatbot", "destination": "/api/chatbot.js" }]
 }
