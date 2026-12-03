@@ -212,8 +212,10 @@
                                     ? response.reply
                                     : "Tidak ada respons dari server.";
 
-                            let combinedReply = `(intent: ${intentVal}, confidence: ${confVal}, ${replyText})`;
-                            let formattedReply = marked.parse(combinedReply);
+                            let combinedReply = `(intent: ${intentVal}\n confidence: ${confVal})\n\n${replyText}`;
+                            let formattedReply = marked.parse(combinedReply, {
+                                breaks: true,
+                            });
 
                             // 3. Tampilkan Chat Bubble Bot dengan Render Markdown (Kiri + Avatar)
                             $("#chatWindow").append(
